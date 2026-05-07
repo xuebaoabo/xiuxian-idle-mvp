@@ -1,0 +1,48 @@
+import type { TechniqueConfig } from "../../types/game";
+
+export const TECHNIQUE_CONFIGS: TechniqueConfig[] = [
+  {
+    id: "still_mind",
+    name: "静心诀",
+    description: "提升每秒修为产出。",
+    maxLevel: 20,
+    costBase: 24,
+    costGrowth: 1.32,
+    effectType: "cultivationRate",
+    effectBase: 1.2,
+    effectGrowth: 0.7,
+  },
+  {
+    id: "yuan_body",
+    name: "养元篇",
+    description: "提升气血，增强基础身法承载。",
+    maxLevel: 20,
+    costBase: 22,
+    costGrowth: 1.28,
+    effectType: "hp",
+    effectBase: 18,
+    effectGrowth: 12,
+  },
+  {
+    id: "edge_record",
+    name: "破锋录",
+    description: "提升攻击，用于后续秘境战斗验证。",
+    maxLevel: 20,
+    costBase: 26,
+    costGrowth: 1.34,
+    effectType: "attack",
+    effectBase: 3,
+    effectGrowth: 2,
+  },
+  {
+    id: "guard_scroll",
+    name: "守一章",
+    description: "提升防御，稳固自身根基。",
+    maxLevel: 20,
+    costBase: 20,
+    costGrowth: 1.27,
+    effectType: "defense",
+    effectBase: 2,
+    effectGrowth: 1.4,
+  },
+];

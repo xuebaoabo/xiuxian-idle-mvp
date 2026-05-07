@@ -1,0 +1,14 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:5173",
+      "localStorage": [
+        {
+          "name": "yunshui-xiuxian-save-v1",
+          "value": "{\"version\":1,\"player\":{\"name\":\"云水散人\",\"realmId\":\"yin_qi\",\"cultivation\":6.48,\"spiritStones\":180},\"techniques\":{\"still_mind\":0,\"yuan_body\":0,\"edge_record\":0,\"guard_scroll\":0},\"cave\":{\"gatheringArrayLevel\":1},\"createdAt\":1778146013480}"
+        }
+      ]
+    }
+  ]
+}
