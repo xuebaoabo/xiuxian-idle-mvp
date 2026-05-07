@@ -1,7 +1,8 @@
 import { TECHNIQUE_CONFIGS } from "../data/techniques";
 import type { GameState, TechniqueId } from "../../types/game";
+import { createEmptyInventory } from "./rewardSystem";
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 // 创建初始存档，保证每条养成线都有明确默认值。
 export function createInitialGameState(): GameState {
@@ -21,6 +22,14 @@ export function createInitialGameState(): GameState {
     techniques,
     cave: {
       gatheringArrayLevel: 1,
+    },
+    inventory: createEmptyInventory(),
+    dungeon: {
+      lastDungeonId: null,
+      lastChallengeAt: null,
+      lastResult: null,
+      totalWins: 0,
+      totalLosses: 0,
     },
     createdAt: now,
     lastSavedAt: now,

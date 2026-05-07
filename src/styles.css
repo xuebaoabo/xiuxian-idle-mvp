@@ -78,7 +78,8 @@ button:disabled {
 
 .topbar h1,
 .panel h2,
-.growth-card h3 {
+.growth-card h3,
+.dungeon-card h3 {
   margin: 0;
   letter-spacing: 0;
 }
@@ -316,6 +317,189 @@ button:disabled {
   width: 100%;
 }
 
+.inventory-list {
+  display: grid;
+  gap: 8px;
+}
+
+.inventory-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.inventory-item strong,
+.inventory-item p {
+  overflow-wrap: anywhere;
+}
+
+.inventory-item p {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.inventory-item span {
+  min-width: 48px;
+  color: var(--jade-dark);
+  font-size: 1.12rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.dungeon-panel {
+  grid-column: span 2;
+}
+
+.dungeon-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.dungeon-list {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dungeon-card {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.dungeon-card h3 {
+  font-size: 1rem;
+}
+
+.dungeon-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.difficulty {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: 1px solid rgba(62, 138, 118, 0.24);
+  border-radius: 999px;
+  color: var(--jade-dark);
+  background: rgba(62, 138, 118, 0.08);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.dungeon-meta {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.dungeon-meta span {
+  overflow-wrap: anywhere;
+}
+
+.battle-view {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(62, 138, 118, 0.2);
+  border-radius: 8px;
+  background: rgba(62, 138, 118, 0.07);
+}
+
+.battle-empty {
+  align-content: start;
+}
+
+.battle-empty p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.battle-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.battle-heading strong,
+.battle-heading span {
+  overflow-wrap: anywhere;
+}
+
+.battle-heading > span {
+  flex: 0 0 auto;
+  color: var(--cinnabar);
+  font-weight: 800;
+}
+
+.battle-victory .battle-heading > span {
+  color: var(--jade-dark);
+}
+
+.battle-participants {
+  display: grid;
+  gap: 10px;
+}
+
+.battle-hp-block {
+  min-width: 0;
+}
+
+.battle-round,
+.battle-reward {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--jade-dark);
+  background: rgba(255, 255, 255, 0.58);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.battle-log {
+  display: grid;
+  gap: 6px;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.battle-log li {
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.54);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.battle-actions button {
+  width: 100%;
+}
+
 .next-effect {
   display: grid;
   gap: 4px;
@@ -410,8 +594,20 @@ button:disabled {
   border-left-color: #8a6cb3;
 }
 
+.log-battle {
+  border-left-color: var(--cinnabar);
+}
+
 @media (max-width: 920px) {
   .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dungeon-panel {
+    grid-column: auto;
+  }
+
+  .dungeon-layout {
     grid-template-columns: 1fr;
   }
 
@@ -463,15 +659,22 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 
-  .growth-card button {
+  .growth-card button,
+  .dungeon-card button {
     width: 100%;
     min-width: 0;
   }
 
   .realm-row,
   .stat-grid,
-  .cave-state {
+  .cave-state,
+  .inventory-item {
     grid-template-columns: 1fr;
+  }
+
+  .inventory-item span {
+    min-width: 0;
+    text-align: left;
   }
 
   .status-notice {

@@ -10,10 +10,23 @@ import {
 import { calculateDerivedStats } from "./game/systems/selectors";
 import { upgradeGatheringArray } from "./game/systems/caveSystem";
 import { upgradeTechnique } from "./game/systems/techniqueSystem";
-import type { EventLogEntry, EventLogType, GameState, OfflineReward, TechniqueId } from "./types/game";
+import { advanceBattleRound, createBattleState, settleBattleNow } from "./game/systems/battleSystem";
+import { recordDungeonResult } from "./game/systems/dungeonSystem";
+import { formatInventoryReward, formatRewardBundle, grantReward } from "./game/systems/rewardSystem";
+import type {
+  BattleRuntimeState,
+  DungeonId,
+  EventLogEntry,
+  EventLogType,
+  GameState,
+  OfflineReward,
+  TechniqueId,
+} from "./types/game";
 import { CavePanel } from "./ui/components/CavePanel";
 import { CharacterPanel } from "./ui/components/CharacterPanel";
+import { DungeonPanel } from "./ui/components/DungeonPanel";
 import { EventLogPanel } from "./ui/components/EventLogPanel";
+import { InventoryPanel } from "./ui/components/InventoryPanel";
 import { OfflineRewardCard } from "./ui/components/OfflineRewardCard";
 import { PhaserStage } from "./ui/components/PhaserStage";
 import { StatusNotice } from "./ui/components/StatusNotice";
@@ -32,6 +45,7 @@ export function App() {
   const [offlineReward, setOfflineReward] = useState<OfflineReward | null>(
     initialLoad.offlineReward,
   );
+  const [battleState, setBattleState] = useState<BattleRuntimeState | null>(null);
   const [eventLogs, setEventLogs] = useState<EventLogEntry[]>(() => {
     if (initialLoad.offlineReward) {
       return [createEventLog(getOfflineNotice(initialLoad.offlineReward), "offline")];
@@ -40,6 +54,7 @@ export function App() {
     return [createEventLog("开始闭关修炼，洞府灵脉已运转。", "system")];
   });
   const gameStateRef = useRef(gameState);
+  const settledBattleIdRef = useRef<string | null>(null);
   const logSeqRef = useRef(0);
   const autoGainRef = useRef({
     seconds: 0,
@@ -100,6 +115,56 @@ export function App() {
     saveGameState(gameState);
   }, [gameState]);
 
+  useEffect(() => {
+    if (battleState?.status !== "running") {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setBattleState((currentBattle) =>
+        currentBattle?.status === "running" ? advanceBattleRound(currentBattle) : currentBattle,
+      );
+    }, 600);
+
+    return () => window.clearInterval(timer);
+  }, [battleState?.id, battleState?.status]);
+
+  useEffect(() => {
+    if (!battleState || battleState.status === "running" || settledBattleIdRef.current === battleState.id) {
+      return;
+    }
+
+    settledBattleIdRef.current = battleState.id;
+
+    if (battleState.status === "victory" && battleState.reward) {
+      const rewardText = formatRewardBundle(battleState.reward);
+      const inventoryText = formatInventoryReward(battleState.reward);
+      const rewardedState = grantReward(gameStateRef.current, battleState.reward);
+      const nextState = recordDungeonResult(rewardedState, battleState.dungeonId, "victory");
+      const message = `挑战${battleState.dungeonName}胜利，击败${battleState.monsterName}，获得${rewardText}。`;
+
+      gameStateRef.current = nextState;
+      setGameState(nextState);
+      setNotice(message);
+      appendLog(`挑战${battleState.dungeonName}胜利，击败${battleState.monsterName}。`, "battle");
+      appendLog(`获得${rewardText}。`, "gain");
+
+      if (inventoryText) {
+        appendLog(`背包材料增加：${inventoryText}。`, "gain");
+      }
+
+      return;
+    }
+
+    const nextState = recordDungeonResult(gameStateRef.current, battleState.dungeonId, "defeat");
+    const message = `挑战${battleState.dungeonName}失败，${battleState.playerName}气血耗尽。请提升境界、功法或聚灵阵后再来挑战。`;
+
+    gameStateRef.current = nextState;
+    setGameState(nextState);
+    setNotice(message);
+    appendLog(message, "battle");
+  }, [appendLog, battleState]);
+
   const phaserSnapshot = useMemo(
     () => ({
       realmName: stats.realm.name,
@@ -131,6 +196,26 @@ export function App() {
 
   function handleGatheringArrayUpgrade(): void {
     applyResult(upgradeGatheringArray(gameStateRef.current), "upgrade");
+  }
+
+  function handleDungeonChallenge(dungeonId: DungeonId): void {
+    const currentState = gameStateRef.current;
+    const currentStats = calculateDerivedStats(currentState);
+    const nextBattle = createBattleState(dungeonId, currentState.player.name, currentStats);
+
+    if (!nextBattle) {
+      setNotice("未找到该秘境配置。");
+      return;
+    }
+
+    settledBattleIdRef.current = null;
+    setBattleState(nextBattle);
+    setNotice(`开始挑战${nextBattle.dungeonName}，遭遇${nextBattle.monsterName}。`);
+    appendLog(`开始挑战秘境：${nextBattle.dungeonName}，遭遇${nextBattle.monsterName}。`, "battle");
+  }
+
+  function handleQuickSettleBattle(): void {
+    setBattleState((currentBattle) => (currentBattle ? settleBattleNow(currentBattle) : currentBattle));
   }
 
   function handleResetSave(): void {
@@ -179,6 +264,14 @@ export function App() {
         <CharacterPanel state={gameState} stats={stats} onBreakthrough={handleBreakthrough} />
         <TechniquePanel state={gameState} onUpgrade={handleTechniqueUpgrade} />
         <CavePanel state={gameState} stats={stats} onUpgrade={handleGatheringArrayUpgrade} />
+        <InventoryPanel state={gameState} />
+        <DungeonPanel
+          state={gameState}
+          stats={stats}
+          battle={battleState}
+          onChallenge={handleDungeonChallenge}
+          onQuickSettle={handleQuickSettleBattle}
+        />
         <EventLogPanel logs={eventLogs} />
       </section>
     </main>

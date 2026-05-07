@@ -19,6 +19,18 @@ export type TechniqueId = "still_mind" | "yuan_body" | "edge_record" | "guard_sc
 
 export type TechniqueEffectType = "cultivationRate" | "hp" | "attack" | "defense";
 
+export type InventoryItemId = "spirit_grass" | "beast_bone" | "ancient_scroll" | "cave_stone";
+
+export type DungeonId = "qingyun_outskirts" | "mist_forest" | "ancient_cave";
+
+export type MonsterId = "mountain_spirit" | "forest_beast" | "cave_remnant";
+
+export type DungeonDifficulty = "低" | "中" | "高";
+
+export type BattleStatus = "running" | "victory" | "defeat";
+
+export type DungeonBattleResult = "victory" | "defeat";
+
 export interface RealmConfig {
   id: RealmId;
   name: string;
@@ -54,6 +66,54 @@ export interface CaveConfig {
   };
 }
 
+export interface InventoryItemConfig {
+  id: InventoryItemId;
+  name: string;
+  description: string;
+}
+
+export interface RewardAmountRange {
+  min: number;
+  max: number;
+}
+
+export interface RewardDropTable {
+  spiritStones?: RewardAmountRange;
+  cultivation?: RewardAmountRange;
+  items?: Partial<Record<InventoryItemId, RewardAmountRange>>;
+}
+
+export interface RewardBundle {
+  spiritStones: number;
+  cultivation: number;
+  items: Partial<Record<InventoryItemId, number>>;
+}
+
+export interface DungeonConfig {
+  id: DungeonId;
+  name: string;
+  description: string;
+  recommendedPower: number;
+  difficulty: DungeonDifficulty;
+  monsterIds: MonsterId[];
+  baseDrops: RewardDropTable;
+  unlockCondition: {
+    type: "power";
+    requiredPower: number;
+  };
+}
+
+export interface MonsterConfig {
+  id: MonsterId;
+  name: string;
+  hp: number;
+  attack: number;
+  defense: number;
+  speed: number;
+  dungeonId: DungeonId;
+  drops: RewardDropTable;
+}
+
 export interface PlayerState {
   name: string;
   realmId: RealmId;
@@ -65,11 +125,23 @@ export interface CaveState {
   gatheringArrayLevel: number;
 }
 
+export type InventoryState = Record<InventoryItemId, number>;
+
+export interface DungeonProgressState {
+  lastDungeonId: DungeonId | null;
+  lastChallengeAt: number | null;
+  lastResult: DungeonBattleResult | null;
+  totalWins: number;
+  totalLosses: number;
+}
+
 export interface GameState {
   version: number;
   player: PlayerState;
   techniques: Record<TechniqueId, number>;
   cave: CaveState;
+  inventory: InventoryState;
+  dungeon: DungeonProgressState;
   createdAt: number;
   lastSavedAt: number;
   lastActiveAt: number;
@@ -103,6 +175,28 @@ export interface ActionResult {
   ok: boolean;
 }
 
+export interface BattleRuntimeState {
+  id: string;
+  dungeonId: DungeonId;
+  dungeonName: string;
+  monsterId: MonsterId;
+  monsterName: string;
+  playerName: string;
+  playerMaxHp: number;
+  playerHp: number;
+  playerAttack: number;
+  playerDefense: number;
+  monsterMaxHp: number;
+  monsterHp: number;
+  monsterAttack: number;
+  monsterDefense: number;
+  round: number;
+  status: BattleStatus;
+  logs: string[];
+  reward: RewardBundle | null;
+  createdAt: number;
+}
+
 export interface PhaserCultivationSnapshot {
   realmName: string;
   cultivationRate: number;
@@ -127,7 +221,7 @@ export interface LoadedGameState {
   offlineReward: OfflineReward | null;
 }
 
-export type EventLogType = "gain" | "upgrade" | "breakthrough" | "offline" | "system";
+export type EventLogType = "gain" | "upgrade" | "breakthrough" | "offline" | "battle" | "system";
 
 export interface EventLogEntry {
   id: string;

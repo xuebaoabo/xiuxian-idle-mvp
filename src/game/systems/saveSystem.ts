@@ -1,8 +1,17 @@
 import { REALM_CONFIGS } from "../data/realms";
 import { TECHNIQUE_CONFIGS } from "../data/techniques";
-import type { GameState, LoadedGameState, RealmId, TechniqueId } from "../../types/game";
+import type {
+  DungeonBattleResult,
+  DungeonId,
+  DungeonProgressState,
+  GameState,
+  LoadedGameState,
+  RealmId,
+  TechniqueId,
+} from "../../types/game";
 import { createInitialGameState, SAVE_VERSION } from "./initialState";
 import { settleOfflineProgress } from "./offlineSystem";
+import { normalizeInventory } from "./rewardSystem";
 
 const SAVE_KEY = "yunshui-xiuxian-save-v1";
 const LEGACY_REALM_MAP: Record<string, RealmId> = {
@@ -97,6 +106,8 @@ function normalizeGameState(parsed: Partial<GameState>, now: number): GameState 
           ? Math.max(1, Math.floor(parsed.cave.gatheringArrayLevel))
           : fallback.cave.gatheringArrayLevel,
     },
+    inventory: normalizeInventory(parsed.inventory),
+    dungeon: normalizeDungeonProgress(parsed.dungeon, fallback.dungeon),
     createdAt: typeof parsed.createdAt === "number" ? parsed.createdAt : fallback.createdAt,
     lastSavedAt: typeof parsed.lastSavedAt === "number" ? parsed.lastSavedAt : now,
     lastActiveAt: typeof parsed.lastActiveAt === "number" ? parsed.lastActiveAt : now,
@@ -113,4 +124,45 @@ function normalizeRealmId(realmId: unknown): RealmId {
   const exists = REALM_CONFIGS.some((realm) => realm.id === mappedRealmId);
 
   return exists ? (mappedRealmId as RealmId) : "yin_qi";
+}
+
+// 补齐秘境进度字段，刷新或读取旧存档时不恢复战斗中状态。
+function normalizeDungeonProgress(
+  dungeon: Partial<DungeonProgressState> | undefined,
+  fallback: DungeonProgressState,
+): DungeonProgressState {
+  return {
+    lastDungeonId: normalizeDungeonId(dungeon?.lastDungeonId),
+    lastChallengeAt:
+      typeof dungeon?.lastChallengeAt === "number" ? Math.max(0, dungeon.lastChallengeAt) : null,
+    lastResult: normalizeDungeonResult(dungeon?.lastResult),
+    totalWins:
+      typeof dungeon?.totalWins === "number"
+        ? Math.max(0, Math.floor(dungeon.totalWins))
+        : fallback.totalWins,
+    totalLosses:
+      typeof dungeon?.totalLosses === "number"
+        ? Math.max(0, Math.floor(dungeon.totalLosses))
+        : fallback.totalLosses,
+  };
+}
+
+function normalizeDungeonId(dungeonId: unknown): DungeonId | null {
+  if (
+    dungeonId === "qingyun_outskirts" ||
+    dungeonId === "mist_forest" ||
+    dungeonId === "ancient_cave"
+  ) {
+    return dungeonId;
+  }
+
+  return null;
+}
+
+function normalizeDungeonResult(result: unknown): DungeonBattleResult | null {
+  if (result === "victory" || result === "defeat") {
+    return result;
+  }
+
+  return null;
 }
