@@ -78,8 +78,15 @@ button:disabled {
 
 .topbar h1,
 .panel h2,
+.inventory-section h3,
 .growth-card h3,
-.dungeon-card h3 {
+  .technique-card h4,
+  .shop-card h4,
+  .cave-building-card h3,
+.alchemy-card h4,
+.treasure-card h3,
+.dungeon-chapter h3,
+.dungeon-card h4 {
   margin: 0;
   letter-spacing: 0;
 }
@@ -146,6 +153,66 @@ button:disabled {
   margin-top: 14px;
 }
 
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.summary-strip > div {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(248, 250, 243, 0.9);
+  box-shadow: 0 8px 18px rgba(34, 62, 55, 0.06);
+}
+
+.summary-strip span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.summary-strip strong {
+  display: block;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.section-tabs {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.section-tabs button {
+  min-width: 0;
+  color: var(--jade-dark);
+  background: rgba(255, 255, 255, 0.62);
+  border-color: var(--line);
+}
+
+.section-tabs button.is-active {
+  color: #fff;
+  background: var(--jade-dark);
+  box-shadow: 0 0 0 3px rgba(62, 138, 118, 0.12);
+}
+
+.tab-cave .cave-panel,
+.tab-dungeon .dungeon-panel,
+.tab-alchemy .alchemy-panel,
+.tab-technique .technique-panel,
+.tab-treasure .treasure-panel,
+.tab-shop .shop-panel,
+.tab-inventory .inventory-panel,
+.tab-logs .log-panel {
+  grid-column: 1 / -1;
+}
+
 .panel {
   padding: 18px;
   border: 1px solid var(--line);
@@ -172,10 +239,16 @@ button:disabled {
   font-size: 0.78rem;
 }
 
-.realm-row,
+.realm-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 .cave-state {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -253,6 +326,36 @@ button:disabled {
   line-height: 1.5;
 }
 
+.breakthrough-info {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.breakthrough-checklist {
+  display: grid;
+  gap: 6px;
+}
+
+.breakthrough-checklist span {
+  display: block;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.54);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.breakthrough-checklist .is-ok {
+  color: var(--jade-dark);
+}
+
+.breakthrough-checklist .is-missing {
+  color: var(--cinnabar);
+}
+
 .card-list {
   display: grid;
   gap: 10px;
@@ -279,6 +382,65 @@ button:disabled {
 
 .growth-card h3 {
   font-size: 1rem;
+}
+
+.technique-panel {
+  grid-column: span 2;
+}
+
+.technique-group-list {
+  display: grid;
+  gap: 14px;
+}
+
+.technique-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.technique-group h3 {
+  margin: 0;
+  color: var(--jade-dark);
+  font-size: 0.96rem;
+  letter-spacing: 0;
+}
+
+.technique-card-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.technique-card {
+  grid-template-columns: minmax(0, 1fr) 112px;
+}
+
+.technique-card h4 {
+  font-size: 1rem;
+}
+
+.technique-card button {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 40px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.technique-card.is-locked {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.technique-meta {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.technique-meta span {
+  overflow-wrap: anywhere;
 }
 
 .growth-card p {
@@ -317,9 +479,51 @@ button:disabled {
   width: 100%;
 }
 
+.cave-building-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cave-building-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.cave-building-card h3 {
+  font-size: 1rem;
+}
+
+.cave-building-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
 .inventory-list {
   display: grid;
   gap: 8px;
+}
+
+.inventory-section {
+  display: grid;
+  gap: 8px;
+}
+
+.inventory-section + .inventory-section {
+  margin-top: 14px;
+}
+
+.inventory-section h3 {
+  color: var(--jade-dark);
+  font-size: 0.92rem;
 }
 
 .inventory-item {
@@ -354,6 +558,394 @@ button:disabled {
   text-align: right;
 }
 
+.inventory-action-item {
+  grid-template-columns: minmax(0, 1fr) 116px;
+  align-items: stretch;
+}
+
+.inventory-actions {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.inventory-actions span {
+  min-width: 0;
+  text-align: center;
+}
+
+.inventory-actions button {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 38px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.alchemy-panel {
+  grid-column: span 2;
+}
+
+.alchemy-group-list {
+  display: grid;
+  gap: 14px;
+}
+
+.alchemy-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.alchemy-group h3 {
+  margin: 0;
+  color: var(--jade-dark);
+  font-size: 0.96rem;
+  letter-spacing: 0;
+}
+
+.alchemy-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.alchemy-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.alchemy-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.alchemy-card p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.alchemy-card.is-locked {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.locked-text {
+  color: var(--cinnabar) !important;
+  font-weight: 700;
+}
+
+.alchemy-actions {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.alchemy-actions button {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 40px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.treasure-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.treasure-summary > div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.treasure-summary span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.treasure-summary strong {
+  display: block;
+  color: var(--jade-dark);
+  overflow-wrap: anywhere;
+}
+
+.treasure-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.treasure-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 126px;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.treasure-card h3 {
+  font-size: 1rem;
+}
+
+.treasure-card p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.treasure-meta {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.treasure-meta span {
+  overflow-wrap: anywhere;
+}
+
+.treasure-actions {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.treasure-actions button {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 40px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.shop-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.shop-balance {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.22fr) minmax(130px, 0.22fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid rgba(181, 138, 43, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 250, 232, 0.68);
+}
+
+.shop-balance span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.shop-balance strong {
+  display: block;
+  color: var(--gold);
+  font-size: 1.45rem;
+  overflow-wrap: anywhere;
+}
+
+.shop-balance p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.shop-section {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.shop-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shop-section-heading h3 {
+  margin: 0;
+  color: var(--jade-dark);
+  font-size: 0.96rem;
+  letter-spacing: 0;
+}
+
+.shop-section-heading p {
+  margin: 0;
+}
+
+.warning-text {
+  color: var(--cinnabar) !important;
+  font-weight: 800;
+}
+
+.recharge-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.recharge-grid button {
+  min-width: 0;
+  height: auto;
+  min-height: 42px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.shop-area-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.shop-area-tabs button {
+  min-width: 0;
+  height: auto;
+  min-height: 38px;
+  color: var(--jade-dark);
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(62, 138, 118, 0.22);
+}
+
+.shop-area-tabs button.is-active {
+  color: white;
+  background: var(--jade-dark);
+  border-color: var(--jade-dark);
+}
+
+.shop-category-list {
+  display: grid;
+  gap: 14px;
+}
+
+.shop-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.shop-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 116px;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.shop-card.is-limited {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.shop-card h4 {
+  font-size: 1rem;
+}
+
+.shop-card p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.shop-meta {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.shop-meta span {
+  overflow-wrap: anywhere;
+}
+
+.shop-actions {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+
+.shop-actions button {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 40px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.purchase-record-list {
+  display: grid;
+  gap: 8px;
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.purchase-record-list li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.purchase-record-list span {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.purchase-record-list strong {
+  overflow-wrap: anywhere;
+}
+
+.purchase-record-list em {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 800;
+}
+
 .dungeon-panel {
   grid-column: span 2;
 }
@@ -365,23 +957,56 @@ button:disabled {
   min-width: 0;
 }
 
+.dungeon-chapter-list {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dungeon-chapter {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(62, 138, 118, 0.2);
+  border-radius: 8px;
+  background: rgba(62, 138, 118, 0.06);
+}
+
+.chapter-heading h3 {
+  color: var(--jade-dark);
+  font-size: 1rem;
+}
+
+.chapter-heading p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
 .dungeon-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px;
   min-width: 0;
 }
 
 .dungeon-card {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
-  padding: 12px;
+  padding: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.56);
 }
 
-.dungeon-card h3 {
+.dungeon-card.is-expanded {
+  grid-column: 1 / -1;
+}
+
+.dungeon-card h4 {
   font-size: 1rem;
 }
 
@@ -403,6 +1028,53 @@ button:disabled {
   font-weight: 800;
 }
 
+.dungeon-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.dungeon-summary-grid span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dungeon-drop-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.tag-list span {
+  padding: 2px 7px;
+  border: 1px solid rgba(62, 138, 118, 0.22);
+  border-radius: 999px;
+  color: var(--jade-dark);
+  background: rgba(62, 138, 118, 0.07);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.dungeon-detail {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
 .dungeon-meta {
   display: grid;
   gap: 4px;
@@ -412,6 +1084,21 @@ button:disabled {
 
 .dungeon-meta span {
   overflow-wrap: anywhere;
+}
+
+.dungeon-card-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 86px;
+  gap: 8px;
+  align-items: center;
+}
+
+.dungeon-card-actions button {
+  min-width: 0;
+  height: auto;
+  min-height: 38px;
+  line-height: 1.2;
+  white-space: normal;
 }
 
 .battle-view {
@@ -598,13 +1285,66 @@ button:disabled {
   border-left-color: var(--cinnabar);
 }
 
+.log-alchemy {
+  border-left-color: var(--jade-dark);
+}
+
+.log-shop {
+  border-left-color: var(--gold);
+}
+
+.log-treasure {
+  border-left-color: #5d7894;
+}
+
 @media (max-width: 920px) {
   .content-grid {
     grid-template-columns: 1fr;
   }
 
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .dungeon-panel {
     grid-column: auto;
+  }
+
+  .alchemy-panel {
+    grid-column: auto;
+  }
+
+  .technique-panel {
+    grid-column: auto;
+  }
+
+  .technique-card-list {
+    grid-template-columns: 1fr;
+  }
+
+  .alchemy-list {
+    grid-template-columns: 1fr;
+  }
+
+  .treasure-summary,
+  .treasure-list {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-list {
+    grid-template-columns: 1fr;
+  }
+
+  .recharge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cave-building-list {
+    grid-template-columns: 1fr;
   }
 
   .dungeon-layout {
@@ -655,8 +1395,43 @@ button:disabled {
     margin-top: 12px;
   }
 
+  .summary-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .section-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
   .growth-card {
     grid-template-columns: 1fr;
+  }
+
+  .technique-card {
+    grid-template-columns: 1fr;
+  }
+
+  .alchemy-card {
+    grid-template-columns: 1fr;
+  }
+
+  .treasure-card {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-balance,
+  .shop-card,
+  .purchase-record-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .growth-card button,
@@ -668,7 +1443,11 @@ button:disabled {
   .realm-row,
   .stat-grid,
   .cave-state,
-  .inventory-item {
+  .inventory-item,
+  .inventory-action-item,
+  .dungeon-summary-grid,
+  .dungeon-card-actions,
+  .dungeon-drop-row {
     grid-template-columns: 1fr;
   }
 

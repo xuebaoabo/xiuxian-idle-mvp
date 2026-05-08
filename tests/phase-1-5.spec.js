@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+﻿import { expect, test } from "@playwright/test";
 
 const SAVE_KEY = "yunshui-xiuxian-save-v1";
 const APP_URL = "http://127.0.0.1:5173";
@@ -11,6 +11,7 @@ test("Phase 1.5 main loop, save restore, offline reward, and mobile width", asyn
   await expect(page.getByTestId("app-root")).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "云水问道" })).toBeVisible();
+  await expect(page.getByTestId("tab-cultivation")).toBeVisible();
 
   const initialSave = await readSave(page);
   await page.waitForTimeout(2500);
@@ -24,6 +25,8 @@ test("Phase 1.5 main loop, save restore, offline reward, and mobile width", asyn
     SAVE_KEY,
   );
 
+  await page.getByTestId("tab-cave").click();
+  await expect(page.getByRole("heading", { name: "洞府经营" })).toBeVisible();
   await page.getByTestId("gathering-array-upgrade").click();
   await expect(page.getByRole("status")).toContainText(/聚灵阵提升至 2 阶/);
   await page.waitForFunction(

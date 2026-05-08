@@ -23,7 +23,7 @@ export function settleOfflineProgress(state: GameState, now = Date.now()): {
     };
   }
 
-  const gains = calculateTimeGains(state, countedSeconds);
+  const gains = calculateTimeGains(state, countedSeconds, "offline");
 
   return {
     state: {
@@ -32,6 +32,13 @@ export function settleOfflineProgress(state: GameState, now = Date.now()): {
         ...state.player,
         cultivation: state.player.cultivation + gains.cultivation,
         spiritStones: state.player.spiritStones + gains.spiritStones,
+      },
+      inventory: {
+        ...state.inventory,
+        materials: {
+          ...state.inventory.materials,
+          spirit_grass: (state.inventory.materials.spirit_grass ?? 0) + gains.spiritGrass,
+        },
       },
       lastActiveAt: now,
     },

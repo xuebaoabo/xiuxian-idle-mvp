@@ -17,7 +17,7 @@ export function OfflineRewardCard({ reward, onClose }: OfflineRewardCardProps) {
         </strong>
         <p>
           获得修为 +{formatNumber(reward.cultivation, 1)}，灵石 +
-          {formatNumber(reward.spiritStones, 1)}
+          {formatNumber(reward.spiritStones, 1)}，灵草 +{formatNumber(reward.spiritGrass, 1)}
         </p>
       </div>
       <button type="button" onClick={onClose}>

@@ -1,4 +1,9 @@
 import type { DerivedStats, GameState } from "../../types/game";
+import {
+  formatBreakthroughMaterialCost,
+  formatBreakthroughShortfalls,
+  getRealmDisplayName,
+} from "../../game/systems/realmSystem";
 import { formatNumber, formatPercent } from "../format";
 
 interface CharacterPanelProps {
@@ -22,8 +27,12 @@ export function CharacterPanel({ state, stats, onBreakthrough }: CharacterPanelP
 
       <div className="realm-row">
         <div>
-          <span className="label">境界</span>
-          <strong>{stats.realm.name}</strong>
+          <span className="label">大境界</span>
+          <strong>{stats.realm.majorRealm}</strong>
+        </div>
+        <div>
+          <span className="label">小境界</span>
+          <strong>{getRealmDisplayName(stats.realm)}</strong>
         </div>
         <div>
           <span className="label">战力</span>
@@ -76,7 +85,16 @@ export function CharacterPanel({ state, stats, onBreakthrough }: CharacterPanelP
         </div>
       </div>
 
-      <p className="requirement-line">{getBreakthroughRequirementText(stats)}</p>
+      <div className="breakthrough-info">
+        <p className="requirement-line">{getBreakthroughRequirementText(stats)}</p>
+        <div className="breakthrough-checklist" aria-label="突破条件">
+          {getBreakthroughStatusLines(stats).map((line) => (
+            <span className={line.ok ? "is-ok" : "is-missing"} key={line.text}>
+              {line.text}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <button
         className={`primary-action ${stats.canBreakthrough ? "is-ready" : ""}`}
@@ -98,7 +116,7 @@ function getBreakthroughRequirementText(stats: DerivedStats): string {
 
   return `突破消耗：修为 ${formatNumber(stats.requiredCultivation)} · 灵石 ${formatNumber(
     stats.requiredSpiritStones ?? 0,
-  )}`;
+  )} · 突破材料 ${formatBreakthroughMaterialCost(stats.breakthroughMaterialCost)}`;
 }
 
 function getBreakthroughButtonText(stats: DerivedStats): string {
@@ -114,5 +132,36 @@ function getBreakthroughButtonText(stats: DerivedStats): string {
     return `还差 ${formatNumber(Math.ceil(stats.spiritStoneShortfall))} 灵石`;
   }
 
-  return `突破至${stats.nextRealm.name}`;
+  if (!stats.hasBreakthroughMaterials) {
+    return "缺少突破材料";
+  }
+
+  return `突破至${getRealmDisplayName(stats.nextRealm)}`;
+}
+
+function getBreakthroughStatusLines(stats: DerivedStats): Array<{ text: string; ok: boolean }> {
+  if (!stats.nextRealm || stats.requiredCultivation === null) {
+    return [{ text: "当前阶段已无更高境界", ok: true }];
+  }
+
+  return [
+    {
+      text: stats.hasBreakthroughCultivation
+        ? "修为已足"
+        : `修为不足，还差 ${formatNumber(Math.ceil(stats.cultivationShortfall))}`,
+      ok: stats.hasBreakthroughCultivation,
+    },
+    {
+      text: stats.hasBreakthroughSpiritStones
+        ? "灵石已足"
+        : `灵石不足，还差 ${formatNumber(Math.ceil(stats.spiritStoneShortfall))}`,
+      ok: stats.hasBreakthroughSpiritStones,
+    },
+    {
+      text: stats.hasBreakthroughMaterials
+        ? "突破材料已足"
+        : `材料不足：${formatBreakthroughShortfalls(stats.breakthroughShortfalls)}`,
+      ok: stats.hasBreakthroughMaterials,
+    },
+  ];
 }

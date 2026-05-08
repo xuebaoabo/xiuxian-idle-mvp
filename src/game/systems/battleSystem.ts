@@ -1,4 +1,4 @@
-import type { BattleRuntimeState, DerivedStats, DungeonId } from "../../types/game";
+import type { BattleRuntimeState, DerivedStats, DungeonId, DungeonRewardType } from "../../types/game";
 import { formatRewardBundle } from "./rewardSystem";
 import { getDungeonConfig, pickDungeonMonster, rollDungeonReward } from "./dungeonSystem";
 
@@ -7,6 +7,7 @@ export function createBattleState(
   dungeonId: DungeonId,
   playerName: string,
   stats: DerivedStats,
+  rewardType: DungeonRewardType,
   now = Date.now(),
 ): BattleRuntimeState | null {
   const dungeon = getDungeonConfig(dungeonId);
@@ -21,6 +22,7 @@ export function createBattleState(
     id: `${now}-${dungeonId}`,
     dungeonId,
     dungeonName: dungeon.name,
+    rewardType,
     monsterId: monster.id,
     monsterName: monster.name,
     playerName,
@@ -55,7 +57,7 @@ export function advanceBattleRound(battle: BattleRuntimeState): BattleRuntimeSta
   ];
 
   if (monsterHpAfterAttack <= 0) {
-    const reward = rollDungeonReward(battle.dungeonId, battle.monsterId);
+    const reward = rollDungeonReward(battle.dungeonId, battle.monsterId, battle.rewardType);
 
     return {
       ...battle,
